@@ -1,0 +1,26 @@
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+body { background-color: #f4f6f9; color: #333; }
+.dashboard-layout { display: flex; min-height: 100vh; }
+.sidebar { width: 250px; background-color: #2c3e50; color: white; display: flex; flex-direction: column; flex-shrink: 0; }
+.sidebar-header { padding: 1.5rem; background-color: #1a252f; text-align: center; }
+.sidebar-header h2 { font-size: 1.4rem; margin-bottom: 0.3rem; }
+.user-role { font-size: 0.8rem; color: #bdc3c7; text-transform: uppercase; letter-spacing: 1px; }
+.sidebar-nav { flex: 1; padding: 1rem 0; overflow-y: auto; }
+.nav-section-title { padding: 0.75rem 1.5rem 0.25rem; font-size: 0.7rem; text-transform: uppercase; color: #95a5a6; font-weight: bold; letter-spacing: 0.5px; }
+.nav-item { display: block; padding: 0.7rem 1.5rem; color: #ecf0f1; text-decoration: none; font-size: 0.9rem; transition: background 0.2s; }
+.nav-item:hover { background-color: #34495e; }
+.nav-item.active { background-color: #2980b9; font-weight: bold; }
+.sidebar-footer { padding: 1rem; border-top: 1px solid #34495e; }
+.btn-logout { width: 100%; padding: 0.6rem; background-color: #e74c3c; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; }
+.btn-logout:hover { background-color: #c0392b; }
+/* Unifica el ancho y espaciado del área principal en dashboard y vistas de usuario */
+.main-content, .container { flex: 1; width: 100%; padding: 2rem; overflow-y: auto; }
+.top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; padding-bottom: 1rem; border-bottom: 1px solid #ddd; }
+.top-bar h1 { font-size: 1.6rem; color: #2c3e50; }
+.cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; margin-bottom: 2rem; }
+.card { background: white; padding: 1.5rem; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.08); }
+.card h3 { font-size: 0.95rem; color: #7f8c8d; margin-bottom: 0.5rem; }
+.card .stat-number { font-size: 2rem; font-weight: bold; color: #2980b9; }
+.welcome-box { background: white; padding: 1.5rem; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.08); }
+.welcome-box h2 { margin-bottom: 0.75rem; color: #2c3e50; }
+.welcome-box p { line-height: 1.5; color: #555; }

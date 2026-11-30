@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Ferretería</title>
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+    <div class="dashboard-layout">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>FerroStock</h2>
+                <p id="user-display" class="user-role">Ferretería</p>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-section-title">ADMINISTRACIÓN</div>
+                <a href="dashboard.html" class="nav-item active">🏠 Inicio / Dashboard</a>
+                <a href="Productos/productos.html" class="nav-item">📦 Productos</a>
+                <a href="inventario/inventario.html" class="nav-item">🏭 Inventario</a>
+                <a href="Despacho/despacho.html" class="nav-item">🚚 Despachos</a>
+                <a href="Servicios/servicios.html" class="nav-item">🛠️ Servicios</a>
+                <a href="Reporte/reporte.html" class="nav-item">📊 Reportes</a>
+                <a href="Usuarios/usuarios.html" class="nav-item">👥 Usuarios</a>
+                <div class="nav-section-title">VISTA USUARIO</div>
+                <a href="vistaUsuarioProductos/vistaUsuarioProductos.html" class="nav-item">🛒 Productos</a>
+                <a href="vistaUsuarioInventario/vistaUsuarioInventario.html" class="nav-item">📋 Inventario</a>
+                <a href="vistaUsuarioDespacho/vistaUsuarioDespacho.html" class="nav-item">📦 Despachos</a>
+                <a href="vistaUsuarioServicios/vistaUsuarioServicios.html" class="nav-item">🔧 Servicios</a>
+                <a href="vistaUsuarioReporte/vistaUsuarioReporte.html" class="nav-item">📈 Reportes</a>
+                <a href="vistaUsuarioUsuarios/vistaUsuarioUsuarios.html" class="nav-item">👤 Usuarios</a>
+            </nav>
+            <div class="sidebar-footer">
+                <button id="btn-logout" class="btn-logout">Cerrar Sesión</button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-bar">
+                <h1>Panel de Control</h1>
+                <span id="fecha-actual"></span>
+            </header>
+
+            <section class="cards-grid">
+                <div class="card">
+                    <h3>Productos en Catálogo</h3>
+                    <p class="stat-number" id="total-productos">0</p>
+                </div>
+                <div class="card">
+                    <h3>Movimientos Inventario</h3>
+                    <p class="stat-number" id="total-inventario">0</p>
+                </div>
+                <div class="card">
+                    <h3>Despachos Programados</h3>
+                    <p class="stat-number" id="total-despachos">0</p>
+                </div>
+                <div class="card">
+                    <h3>Arriendos Activos</h3>
+                    <p class="stat-number" id="total-servicios">0</p>
+                </div>
+            </section>
+
+            <section class="welcome-box">
+                <h2>Bienvenido al Sistema FerroStock</h2>
+                <p>Utiliza el menú lateral para administrar productos, inventario, despachos, arriendos de herramientas, reportes y usuarios.</p>
+            </section>
+        </main>
+    </div>
+    <script src="dashboard.js"></script>
+</body>
+</html>

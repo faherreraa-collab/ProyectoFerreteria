@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Productos - Ferretería</title>
+    <link rel="stylesheet" href="../dashboard.css">
+    <link rel="stylesheet" href="productos.css">
+</head>
+<body>
+    <div class="dashboard-layout">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>FerroStock</h2>
+                <p id="user-display" class="user-role">Ferretería</p>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-section-title">ADMINISTRACIÓN</div>
+                <a href="../dashboard.html" class="nav-item">🏠 Inicio / Dashboard</a>
+                <a href="../Productos/productos.html" class="nav-item active">📦 Productos</a>
+                <a href="../inventario/inventario.html" class="nav-item">🏭 Inventario</a>
+                <a href="../Despacho/despacho.html" class="nav-item">🚚 Despachos</a>
+                <a href="../Servicios/servicios.html" class="nav-item">🛠️ Servicios</a>
+                <a href="../Reporte/reporte.html" class="nav-item">📊 Reportes</a>
+                <a href="../Usuarios/usuarios.html" class="nav-item">👥 Usuarios</a>
+                <div class="nav-section-title">VISTA USUARIO</div>
+                <a href="../vistaUsuarioProductos/vistaUsuarioProductos.html" class="nav-item">🛒 Productos</a>
+                <a href="../vistaUsuarioInventario/vistaUsuarioInventario.html" class="nav-item">📋 Inventario</a>
+                <a href="../vistaUsuarioDespacho/vistaUsuarioDespacho.html" class="nav-item">📦 Despachos</a>
+                <a href="../vistaUsuarioServicios/vistaUsuarioServicios.html" class="nav-item">🔧 Servicios</a>
+                <a href="../vistaUsuarioReporte/vistaUsuarioReporte.html" class="nav-item">📈 Reportes</a>
+                <a href="../vistaUsuarioUsuarios/vistaUsuarioUsuarios.html" class="nav-item">👤 Usuarios</a>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-bar">
+                <h1>Gestión de Productos</h1>
+            </header>
+
+            <section class="card">
+                <h2>Agregar Nuevo Producto</h2>
+                <form id="form-producto">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="codigo">Código</label>
+                            <input type="text" id="codigo" placeholder="Ej: HER-02">
+                        </div>
+                        <div class="form-group">
+                            <label for="nombre">Nombre Producto</label>
+                            <input type="text" id="nombre" placeholder="Ej: Alicate Universal">
+                        </div>
+                        <div class="form-group">
+                            <label for="categoria">Categoría</label>
+                            <select id="categoria">
+                                <option value="">-- Seleccione --</option>
+                                <option value="Herramientas Manuales">Herramientas Manuales</option>
+                                <option value="Materiales de Construcción">Materiales de Construcción</option>
+                                <option value="Electricidad y Gas">Electricidad y Gas</option>
+                                <option value="Pinturas">Pinturas</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="precio">Precio ($)</label>
+                            <input type="number" id="precio" placeholder="Ej: 6990">
+                        </div>
+                        <div class="form-group">
+                            <label for="stock">Stock Inicial</label>
+                            <input type="number" id="stock" placeholder="Ej: 20">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-primary">Guardar Producto</button>
+                </form>
+            </section>
+
+            <section class="card mt-2">
+                <h2>Catálogo de Productos</h2>
+                <table id="tabla-productos">
+                    <thead>
+                        <tr>
+                            <th>Código</th>
+                            <th>Nombre</th>
+                            <th>Categoría</th>
+                            <th>Precio</th>
+                            <th>Stock</th>
+                            <th>Acción</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </section>
+        </main>
+    </div>
+    <script src="productos.js"></script>
+</body>
+</html>
