@@ -1,93 +1,69 @@
 document.addEventListener("DOMContentLoaded", () => {
-    const form = document.getElementById("form-despacho");
+    const form = document.getElementById("form-despacho-usuario");
     const numOrdenInput = document.getElementById("num-orden");
     const direccionInput = document.getElementById("direccion");
     const comunaSelect = document.getElementById("comuna");
-    const fechaInput = document.getElementById("fecha-despacho");
-    const errorMsg = document.getElementById("error-msg");
-    const tablaBody = document.querySelector("#tabla-despachos tbody");
-    
-    const modal = document.getElementById("modal-confirmacion");
-    const modalTexto = document.getElementById("modal-texto");
-    const btnCerrarModal = document.getElementById("btn-cerrar-modal");
+    const rangoFechaSelect = document.getElementById("rango-fecha-despacho");
+    const tablaBody = document.querySelector("#tabla-despachos-usuario tbody");
+    const modal = document.getElementById("modal-despacho");
+    const modalTexto = document.getElementById("modal-desp-texto");
+    const btnCerrarModal = document.getElementById("btn-cerrar-modal-desp");
 
-    // Cargar datos almacenados al iniciar
+    const fechaHoy = new Date().toLocaleDateString("es-CL");
+
     cargarDespachos();
 
-    // Event Listener para envío del formulario
-    form.addEventListener("submit", (e) => {
-        e.preventDefault();
-        errorMsg.textContent = "";
-
-        const numOrden = numOrdenInput.value.trim();
-        const direccion = direccionInput.value.trim();
-        const comuna = comunaSelect.value;
-        const fecha = fechaInput.value;
-
-        // --- 4 VALIDACIONES MEDIANTE JAVASCRIPT ---
-        
-        // Validación 1: Campos no vacíos
-        if (!numOrden || !direccion || !comuna || !fecha) {
-            errorMsg.textContent = "Todos los campos son obligatorios.";
-            return;
-        }
-
-        // Validación 2: Longitud mínima del número de orden
-        if (numOrden.length < 4) {
-            errorMsg.textContent = "El número de orden debe tener al menos 4 caracteres.";
-            return;
-        }
-
-        // Validación 3: Selección válida en el selector de comuna
-        if (comuna === "") {
-            errorMsg.textContent = "Por favor seleccione una comuna válida.";
-            return;
-        }
-
-        // Validación 4: La fecha no puede ser anterior al día de hoy
-        const fechaSeleccionada = new Date(fecha);
-        const hoy = new Date();
-        hoy.setHours(0, 0, 0, 0);
-        if (fechaSeleccionada < hoy) {
-            errorMsg.textContent = "La fecha de despacho no puede ser una fecha pasada.";
-            return;
-        }
-
-        // Si pasa las validaciones:
-        const nuevoDespacho = { numOrden, direccion, comuna, fecha };
-        guardarDespacho(nuevoDespacho);
-        form.reset();
-
-        // Mostrar Modal
-        modalTexto.textContent = `El pedido ${numOrden} ha sido programado para entrega el ${fecha} en ${comuna}.`;
-        modal.style.display = "flex";
-    });
-
-    // Event Listener para cerrar modal
+    // Cierra el modal de despacho al hacer clic en Cerrar
     btnCerrarModal.addEventListener("click", () => {
         modal.style.display = "none";
     });
 
-    function guardarDespacho(despacho) {
-        const despachos = JSON.parse(localStorage.getItem("despachos")) || [];
-        despachos.push(despacho);
-        localStorage.setItem("despachos", JSON.stringify(despachos));
-        cargarDespachos();
-    }
+    // Valida la solicitud, guarda en localStorage y muestra el modal de confirmación
+    form.addEventListener("submit", (e) => {
+        e.preventDefault();
 
+        const numOrden = numOrdenInput.value.trim();
+        const direccion = direccionInput.value.trim();
+        const comuna = comunaSelect.value;
+        const rangoFecha = rangoFechaSelect.value;
+
+        if (!numOrden || !direccion || !comuna || !rangoFecha) {
+            alert("Complete todos los campos.");
+            return;
+        }
+        if (numOrden.length < 4) {
+            alert("El código de pedido debe tener mínimo 4 caracteres.");
+            return;
+        }
+        if (rangoFecha.includes("pasada")) {
+            alert("La fecha elegida ya pasó. Hoy es " + fechaHoy + ".");
+            return;
+        }
+
+        const fechaRegistro = rangoFecha + " (" + fechaHoy + ")";
+        const despachos = JSON.parse(localStorage.getItem("despachos")) || [];
+        despachos.push({ numOrden, direccion, comuna, fecha: fechaRegistro });
+        localStorage.setItem("despachos", JSON.stringify(despachos));
+
+        console.log("Solicitud de despacho enviada:", numOrden);
+        form.reset();
+        cargarDespachos();
+        modalTexto.textContent = "Tu pedido " + numOrden + " llegará en " + fechaRegistro + " a " + comuna + ".";
+        modal.style.display = "flex";
+    });
+
+    // Actualiza la tabla de despachos usando un bucle for
     function cargarDespachos() {
         tablaBody.innerHTML = "";
         const despachos = JSON.parse(localStorage.getItem("despachos")) || [];
-        
-        despachos.forEach(d => {
+        for (let i = 0; i < despachos.length; i++) {
+            const d = despachos[i];
             const tr = document.createElement("tr");
-            tr.innerHTML = `
-                <td>${d.numOrden}</td>
-                <td>${d.direccion}</td>
-                <td>${d.comuna}</td>
-                <td>${d.fecha}</td>
-            `;
+            tr.innerHTML = "<td>" + d.numOrden + "</td>" +
+                "<td>" + d.direccion + "</td>" +
+                "<td>" + d.comuna + "</td>" +
+                "<td>" + d.fecha + "</td>";
             tablaBody.appendChild(tr);
-        });
+        }
     }
 });
