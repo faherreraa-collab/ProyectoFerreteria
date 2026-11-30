@@ -8,70 +8,64 @@
 </head>
 <body>
     <div class="dashboard-layout">
-        <!-- Barra de Menú Lateral Vertical -->
         <aside class="sidebar">
             <div class="sidebar-header">
                 <h2>FerroStock</h2>
-                <p id="user-display" class="user-role">Cargando...</p>
+                <p id="user-display" class="user-role">Ferretería</p>
             </div>
             <nav class="sidebar-nav">
+                <div class="nav-section-title">ADMINISTRACIÓN</div>
                 <a href="dashboard.html" class="nav-item active">🏠 Inicio / Dashboard</a>
                 <a href="Productos/productos.html" class="nav-item">📦 Productos</a>
-                <a href="Inventario/inventario.html" class="nav-item">🏭 Inventario</a>
+                <a href="inventario/inventario.html" class="nav-item">🏭 Inventario</a>
                 <a href="Despacho/despacho.html" class="nav-item">🚚 Despachos</a>
                 <a href="Servicios/servicios.html" class="nav-item">🛠️ Servicios</a>
                 <a href="Reporte/reporte.html" class="nav-item">📊 Reportes</a>
                 <a href="Usuarios/usuarios.html" class="nav-item">👥 Usuarios</a>
+                <div class="nav-section-title">VISTA USUARIO</div>
+                <a href="vistaUsuarioProductos/vistaUsuarioProductos.html" class="nav-item">🛒 Productos</a>
+                <a href="vistaUsuarioInventario/vistaUsuarioInventario.html" class="nav-item">📋 Inventario</a>
+                <a href="vistaUsuarioDespacho/vistaUsuarioDespacho.html" class="nav-item">📦 Despachos</a>
+                <a href="vistaUsuarioServicios/vistaUsuarioServicios.html" class="nav-item">🔧 Servicios</a>
+                <a href="vistaUsuarioReporte/vistaUsuarioReporte.html" class="nav-item">📈 Reportes</a>
+                <a href="vistaUsuarioUsuarios/vistaUsuarioUsuarios.html" class="nav-item">👤 Usuarios</a>
             </nav>
             <div class="sidebar-footer">
                 <button id="btn-logout" class="btn-logout">Cerrar Sesión</button>
             </div>
         </aside>
 
-        <!-- Contenido principal -->
         <main class="main-content">
             <header class="top-bar">
                 <h1>Panel de Control</h1>
+                <span id="fecha-actual"></span>
             </header>
 
-            <section class="metrics-grid">
-                <div class="metric-card">
-                    <h3>Total Productos</h3>
-                    <p id="total-productos">0</p>
+            <section class="cards-grid">
+                <div class="card">
+                    <h3>Productos en Catálogo</h3>
+                    <p class="stat-number" id="total-productos">0</p>
                 </div>
-                <div class="metric-card">
-                    <h3>Despachos Pendientes</h3>
-                    <p id="total-despachos">0</p>
+                <div class="card">
+                    <h3>Movimientos Inventario</h3>
+                    <p class="stat-number" id="total-inventario">0</p>
                 </div>
-                <div class="metric-card">
-                    <h3>Servicios Activos</h3>
-                    <p id="total-servicios">0</p>
+                <div class="card">
+                    <h3>Despachos Programados</h3>
+                    <p class="stat-number" id="total-despachos">0</p>
                 </div>
-                <div class="metric-card">
-                    <h3>Reportes Emitidos</h3>
-                    <p id="total-reportes">0</p>
+                <div class="card">
+                    <h3>Arriendos Activos</h3>
+                    <p class="stat-number" id="total-servicios">0</p>
                 </div>
             </section>
 
-            <section class="welcome-box mt-2">
-                <h2>Bienvenido al Sistema de Gestión</h2>
-                <p>Selecciona un módulo en el menú lateral izquierdo para gestionar el inventario, productos, despachos o usuarios de la ferretería.</p>
+            <section class="welcome-box">
+                <h2>Bienvenido al Sistema FerroStock</h2>
+                <p>Utiliza el menú lateral para administrar productos, inventario, despachos, arriendos de herramientas, reportes y usuarios.</p>
             </section>
         </main>
     </div>
-
-    <!-- Modal Cerrar Sesión -->
-    <div id="modal-logout" class="modal">
-        <div class="modal-content">
-            <h3>Cerrar Sesión</h3>
-            <p>¿Estás seguro de que deseas salir del sistema?</p>
-            <div class="modal-actions">
-                <button id="btn-confirm-logout" class="btn-primary danger">Salir</button>
-                <button id="btn-cancel-logout" class="btn-secondary">Cancelar</button>
-            </div>
-        </div>
-    </div>
-
     <script src="dashboard.js"></script>
 </body>
 </html>
