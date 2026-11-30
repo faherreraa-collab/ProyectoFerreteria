@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arriendo de Herramientas - Ferretería</title>
+    <link rel="stylesheet" href="../dashboard.css">
+    <link rel="stylesheet" href="vistaUsuarioServicios.css">
+</head>
+<body>
+    <div class="dashboard-layout">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>FerroStock</h2>
+                <p id="user-display" class="user-role">Ferretería</p>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-section-title">ADMINISTRACIÓN</div>
+                <a href="../dashboard.html" class="nav-item">🏠 Inicio / Dashboard</a>
+                <a href="../Productos/productos.html" class="nav-item">📦 Productos</a>
+                <a href="../inventario/inventario.html" class="nav-item">🏭 Inventario</a>
+                <a href="../Despacho/despacho.html" class="nav-item">🚚 Despachos</a>
+                <a href="../Servicios/servicios.html" class="nav-item">🛠️ Servicios</a>
+                <a href="../Reporte/reporte.html" class="nav-item">📊 Reportes</a>
+                <a href="../Usuarios/usuarios.html" class="nav-item">👥 Usuarios</a>
+                <div class="nav-section-title">VISTA USUARIO</div>
+                <a href="../vistaUsuarioProductos/vistaUsuarioProductos.html" class="nav-item">🛒 Productos</a>
+                <a href="../vistaUsuarioInventario/vistaUsuarioInventario.html" class="nav-item">📋 Inventario</a>
+                <a href="../vistaUsuarioDespacho/vistaUsuarioDespacho.html" class="nav-item">📦 Despachos</a>
+                <a href="../vistaUsuarioServicios/vistaUsuarioServicios.html" class="nav-item active">🔧 Servicios</a>
+                <a href="../vistaUsuarioReporte/vistaUsuarioReporte.html" class="nav-item">📈 Reportes</a>
+                <a href="../vistaUsuarioUsuarios/vistaUsuarioUsuarios.html" class="nav-item">👤 Usuarios</a>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-bar">
+                <h1>Servicios y Arriendo de Herramientas</h1>
+            </header>
+
+            <section class="card">
+                <h2>Arrendar Maquinaria</h2>
+                <form id="form-servicio-usuario">
+                    <div class="form-group">
+                        <label for="cliente">Nombre:</label>
+                        <input type="text" id="cliente" placeholder="Nombre completo">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="tipo-servicio">Herramienta a Arrendar:</label>
+                        <select id="tipo-servicio">
+                            <option value="">-- Seleccionar --</option>
+                            <option value="Taladro Industrial">Taladro Industrial</option>
+                            <option value="Betonera 130L">Betonera 130L</option>
+                            <option value="Generador Eléctrico">Generador Eléctrico</option>
+                            <option value="Corta Setos">Corta Setos a Nafta</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="dias">Cantidad de Días (1 a 30):</label>
+                        <input type="number" id="dias" placeholder="Ej: 2">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="telefono">Teléfono (9 dígitos):</label>
+                        <input type="text" id="telefono" placeholder="912345678">
+                    </div>
+
+                    <button type="submit" class="btn-primary">Reservar Herramienta</button>
+                </form>
+            </section>
+
+            <section class="card mt-2">
+                <h2>Reservas de Arriendo</h2>
+                <ul id="lista-servicios-usuario"></ul>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal de confirmación al reservar una herramienta -->
+    <div id="modal-servicio" class="modal">
+        <div class="modal-content">
+            <h3>Reserva Confirmada</h3>
+            <p id="modal-serv-texto"></p>
+            <div class="modal-actions">
+                <button id="btn-cerrar-modal-serv" type="button" class="btn-close-modal">Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="vistaUsuarioServicios.js"></script>
+</body>
+</html>
