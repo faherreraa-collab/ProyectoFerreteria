@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Control de Inventario - Ferretería</title>
+    <link rel="stylesheet" href="../dashboard.css">
+    <link rel="stylesheet" href="inventario.css">
+</head>
+<body>
+    <div class="dashboard-layout">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>FerroStock</h2>
+                <p id="user-display" class="user-role">Ferretería</p>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-section-title">ADMINISTRACIÓN</div>
+                <a href="../dashboard.html" class="nav-item">🏠 Inicio / Dashboard</a>
+                <a href="../Productos/productos.html" class="nav-item">📦 Productos</a>
+                <a href="../inventario/inventario.html" class="nav-item active">🏭 Inventario</a>
+                <a href="../Despacho/despacho.html" class="nav-item">🚚 Despachos</a>
+                <a href="../Servicios/servicios.html" class="nav-item">🛠️ Servicios</a>
+                <a href="../Reporte/reporte.html" class="nav-item">📊 Reportes</a>
+                <a href="../Usuarios/usuarios.html" class="nav-item">👥 Usuarios</a>
+                <div class="nav-section-title">VISTA USUARIO</div>
+                <a href="../vistaUsuarioProductos/vistaUsuarioProductos.html" class="nav-item">🛒 Productos</a>
+                <a href="../vistaUsuarioInventario/vistaUsuarioInventario.html" class="nav-item">📋 Inventario</a>
+                <a href="../vistaUsuarioDespacho/vistaUsuarioDespacho.html" class="nav-item">📦 Despachos</a>
+                <a href="../vistaUsuarioServicios/vistaUsuarioServicios.html" class="nav-item">🔧 Servicios</a>
+                <a href="../vistaUsuarioReporte/vistaUsuarioReporte.html" class="nav-item">📈 Reportes</a>
+                <a href="../vistaUsuarioUsuarios/vistaUsuarioUsuarios.html" class="nav-item">👤 Usuarios</a>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-bar">
+                <h1>Control de Inventario</h1>
+            </header>
+
+            <section class="card">
+                <h2>Registrar Movimiento de Stock</h2>
+                <form id="form-inventario">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="inv-codigo">Código Producto</label>
+                            <input type="text" id="inv-codigo" placeholder="Ej: MAT-01">
+                        </div>
+                        <div class="form-group">
+                            <label for="bodega">Bodega</label>
+                            <select id="bodega">
+                                <option value="">-- Seleccione --</option>
+                                <option value="Bodega Central">Bodega Central</option>
+                                <option value="Bodega Norte">Bodega Norte</option>
+                                <option value="Bodega Sur">Bodega Sur</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="cantidad">Cantidad</label>
+                            <input type="number" id="cantidad" placeholder="Ej: 15">
+                        </div>
+                        <div class="form-group">
+                            <label for="responsable">Responsable</label>
+                            <input type="text" id="responsable" placeholder="Nombre encargado">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-primary">Registrar Movimiento</button>
+                </form>
+            </section>
+
+            <section class="card mt-2">
+                <h2>Historial de Movimientos</h2>
+                <table id="tabla-inventario">
+                    <thead>
+                        <tr>
+                            <th>Fecha</th>
+                            <th>Código</th>
+                            <th>Bodega</th>
+                            <th>Cantidad</th>
+                            <th>Responsable</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </section>
+        </main>
+    </div>
+    <script src="inventario.js"></script>
+</body>
+</html>
