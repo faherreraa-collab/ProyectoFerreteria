@@ -1,75 +1,58 @@
 document.addEventListener("DOMContentLoaded", () => {
-    const form = document.getElementById("form-producto");
-    const codigoInput = document.getElementById("codigo");
-    const nombreInput = document.getElementById("nombre");
-    const categoriaSelect = document.getElementById("categoria");
-    const precioInput = document.getElementById("precio");
-    const stockInput = document.getElementById("stock");
-    const tablaBody = document.querySelector("#tabla-productos tbody");
+    const form = document.getElementById("form-buscar-prod");
+    const filtroSelect = document.getElementById("filtro-categoria");
+    const grid = document.getElementById("grid-productos-usuario");
+    const modal = document.getElementById("modal-producto");
+    const modalTitulo = document.getElementById("modal-prod-titulo");
+    const modalTexto = document.getElementById("modal-prod-texto");
+    const btnCerrarModal = document.getElementById("btn-cerrar-modal-prod");
 
-    renderizarProductos();
+    mostrarProductos("Todas");
 
-    // Valida los campos del formulario y registra un nuevo producto
+    // Aplica el filtro seleccionado al enviar el formulario
     form.addEventListener("submit", (e) => {
         e.preventDefault();
-
-        const codigo = codigoInput.value.trim();
-        const nombre = nombreInput.value.trim();
-        const categoria = categoriaSelect.value;
-        const precio = parseFloat(precioInput.value);
-        const stock = parseInt(stockInput.value, 10);
-
-        if (!codigo || !nombre || !categoria || isNaN(precio) || isNaN(stock)) {
-            alert("Por favor, complete todos los campos correctamente.");
-            return;
-        }
-        if (precio <= 0) {
-            alert("El precio debe ser mayor que 0.");
-            return;
-        }
-        if (stock < 0) {
-            alert("El stock no puede ser negativo.");
-            return;
-        }
-
-        const productos = JSON.parse(localStorage.getItem("catalogo_productos")) || [];
-        productos.push({ codigo, nombre, categoria, precio, stock });
-        localStorage.setItem("catalogo_productos", JSON.stringify(productos));
-
-        console.log("Producto guardado:", nombre);
-        form.reset();
-        renderizarProductos();
+        console.log("Filtrando por categoría:", filtroSelect.value);
+        mostrarProductos(filtroSelect.value);
     });
 
-    // Construye las filas de la tabla usando un bucle for y asigna eliminación por índice
-    function renderizarProductos() {
-        tablaBody.innerHTML = "";
+    // Oculta el modal de producto al pulsar Cerrar
+    btnCerrarModal.addEventListener("click", () => {
+        modal.style.display = "none";
+    });
+
+    // Filtra productos por categoría con for/if y abre el modal al seleccionar una tarjeta
+    function mostrarProductos(categoriaElegida) {
+        grid.innerHTML = "";
         const productos = JSON.parse(localStorage.getItem("catalogo_productos")) || [];
+        const filtrados = [];
 
         for (let i = 0; i < productos.length; i++) {
-            const p = productos[i];
-            const tr = document.createElement("tr");
-            tr.innerHTML =
-                "<td>" + p.codigo + "</td>" +
-                "<td>" + p.nombre + "</td>" +
-                "<td>" + p.categoria + "</td>" +
-                "<td>$" + p.precio + "</td>" +
-                "<td>" + p.stock + "</td>" +
-                "<td><button class='btn-danger' data-index='" + i + "'>Eliminar</button></td>";
-
-            tr.querySelector(".btn-danger").addEventListener("click", () => {
-                eliminarProducto(i);
-            });
-            tablaBody.appendChild(tr);
+            if (categoriaElegida === "Todas" || productos[i].categoria === categoriaElegida) {
+                filtrados.push(productos[i]);
+            }
         }
-    }
 
-    // Elimina un producto del arreglo en localStorage y refresca la tabla
-    function eliminarProducto(index) {
-        const productos = JSON.parse(localStorage.getItem("catalogo_productos")) || [];
-        productos.splice(index, 1);
-        localStorage.setItem("catalogo_productos", JSON.stringify(productos));
-        console.log("Producto eliminado en posición:", index);
-        renderizarProductos();
+        if (filtrados.length === 0) {
+            grid.innerHTML = "<p>No hay productos disponibles en esta categoría.</p>";
+            return;
+        }
+
+        for (let i = 0; i < filtrados.length; i++) {
+            const p = filtrados[i];
+            const card = document.createElement("div");
+            card.className = "prod-card";
+            card.innerHTML = "<h4>" + p.nombre + "</h4>" +
+                "<p class='cat'>" + p.categoria + "</p>" +
+                "<p class='precio'>$" + p.precio + "</p>" +
+                "<p class='stock'>Disponible: " + p.stock + " un.</p>";
+            card.addEventListener("click", () => {
+                console.log("Producto consultado:", p.nombre);
+                modalTitulo.textContent = p.nombre;
+                modalTexto.textContent = "Categoría: " + p.categoria + " | Precio: $" + p.precio + " | Stock disponible: " + p.stock + " un.";
+                modal.style.display = "flex";
+            });
+            grid.appendChild(card);
+        }
     }
 });

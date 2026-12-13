@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Solicitar Despacho - Ferretería</title>
+    <title>Gestión de Despachos - Ferretería</title>
     <link rel="stylesheet" href="../dashboard.css">
-    <link rel="stylesheet" href="vistaUsuarioDespacho.css">
+    <link rel="stylesheet" href="despacho.css">
 </head>
 <body>
     <div class="dashboard-layout">
@@ -19,14 +19,14 @@
                 <a href="../dashboard.html" class="nav-item">🏠 Inicio / Dashboard</a>
                 <a href="../Productos/productos.html" class="nav-item">📦 Productos</a>
                 <a href="../inventario/inventario.html" class="nav-item">🏭 Inventario</a>
-                <a href="../Despacho/despacho.html" class="nav-item">🚚 Despachos</a>
+                <a href="../Despacho/despacho.html" class="nav-item active">🚚 Despachos</a>
                 <a href="../Servicios/servicios.html" class="nav-item">🛠️ Servicios</a>
                 <a href="../Reporte/reporte.html" class="nav-item">📊 Reportes</a>
                 <a href="../Usuarios/usuarios.html" class="nav-item">👥 Usuarios</a>
                 <div class="nav-section-title">VISTA USUARIO</div>
                 <a href="../vistaUsuarioProductos/vistaUsuarioProductos.html" class="nav-item">🛒 Productos</a>
                 <a href="../vistaUsuarioInventario/vistaUsuarioInventario.html" class="nav-item">📋 Inventario</a>
-                <a href="../vistaUsuarioDespacho/vistaUsuarioDespacho.html" class="nav-item active">📦 Despachos</a>
+                <a href="../vistaUsuarioDespacho/vistaUsuarioDespacho.html" class="nav-item">📦 Despachos</a>
                 <a href="../vistaUsuarioServicios/vistaUsuarioServicios.html" class="nav-item">🔧 Servicios</a>
                 <a href="../vistaUsuarioReporte/vistaUsuarioReporte.html" class="nav-item">📈 Reportes</a>
                 <a href="../vistaUsuarioUsuarios/vistaUsuarioUsuarios.html" class="nav-item">👤 Usuarios</a>
@@ -35,54 +35,52 @@
 
         <main class="main-content">
             <header class="top-bar">
-                <h1>Solicitar Despacho</h1>
+                <h1>Gestión de Despachos</h1>
             </header>
 
             <section class="card">
-                <h2>Programar Despacho</h2>
-                <form id="form-despacho-usuario">
-                    <div class="form-group">
-                        <label for="num-orden">Código de Pedido:</label>
-                        <input type="text" id="num-orden" placeholder="Ej: PED-205">
+                <h2>Programar Nuevo Despacho</h2>
+                <form id="form-despacho">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="num-orden">N° de Orden / Pedido</label>
+                            <input type="text" id="num-orden" placeholder="Ej: PED-102">
+                        </div>
+                        <div class="form-group">
+                            <label for="direccion">Dirección de Entrega</label>
+                            <input type="text" id="direccion" placeholder="Ej: Av. Providencia 789">
+                        </div>
+                        <div class="form-group">
+                            <label for="comuna">Comuna</label>
+                            <select id="comuna">
+                                <option value="">-- Seleccione --</option>
+                                <option value="Santiago">Santiago</option>
+                                <option value="Maipú">Maipú</option>
+                                <option value="San Bernardo">San Bernardo</option>
+                                <option value="Providencia">Providencia</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="rango-fecha">Rango de Fecha de Entrega</label>
+                            <select id="rango-fecha">
+                                <option value="">-- Seleccione --</option>
+                                <option value="Fecha pasada (Ayer)">Fecha pasada (Ayer)</option>
+                                <option value="Hoy">Hoy</option>
+                                <option value="Próximos 3 días">Próximos 3 días</option>
+                                <option value="Próxima semana">Próxima semana</option>
+                            </select>
+                        </div>
                     </div>
-
-                    <div class="form-group">
-                        <label for="direccion">Dirección de Entrega:</label>
-                        <input type="text" id="direccion" placeholder="Ej: Los Aromos 456">
-                    </div>
-
-                    <div class="form-group">
-                        <label for="comuna">Comuna:</label>
-                        <select id="comuna">
-                            <option value="">-- Seleccione Comuna --</option>
-                            <option value="Santiago">Santiago</option>
-                            <option value="Maipú">Maipú</option>
-                            <option value="San Bernardo">San Bernardo</option>
-                            <option value="Providencia">Providencia</option>
-                        </select>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="rango-fecha-despacho">Elegir Rango de Fecha de Entrega:</label>
-                        <select id="rango-fecha-despacho">
-                            <option value="">-- Seleccione Rango --</option>
-                            <option value="Fecha pasada (Ayer)">Fecha pasada (Ayer)</option>
-                            <option value="Hoy">Hoy</option>
-                            <option value="Próximos 3 días">Próximos 3 días</option>
-                            <option value="Próxima semana">Próxima semana</option>
-                        </select>
-                    </div>
-
-                    <button type="submit" class="btn-primary">Solicitar Despacho</button>
+                    <button type="submit" class="btn-primary">Programar Despacho</button>
                 </form>
             </section>
 
             <section class="card mt-2">
-                <h2>Despachos Programados</h2>
-                <table id="tabla-despachos-usuario">
+                <h2>Listado de Despachos</h2>
+                <table id="tabla-despachos">
                     <thead>
                         <tr>
-                            <th>Código</th>
+                            <th>N° Orden</th>
                             <th>Dirección</th>
                             <th>Comuna</th>
                             <th>Rango / Fecha</th>
@@ -93,17 +91,6 @@
             </section>
         </main>
     </div>
-
-    <div id="modal-despacho" class="modal">
-        <div class="modal-content">
-            <h3>¡Solicitud Enviada!</h3>
-            <p id="modal-desp-texto"></p>
-            <div class="modal-actions">
-                <button id="btn-cerrar-modal-desp" type="button" class="btn-close-modal">Cerrar</button>
-            </div>
-        </div>
-    </div>
-
-    <script src="vistaUsuarioDespacho.js"></script>
+    <script src="despacho.js"></script>
 </body>
 </html>
